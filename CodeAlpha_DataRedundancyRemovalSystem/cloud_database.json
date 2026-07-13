@@ -1,0 +1,14 @@
+[
+  {
+    "_fingerprint": "cf73cae3b8ab05905b436572488148c9d16b465af7d36edf0d64ac4a515d8a5b",
+    "email": "alice@example.com",
+    "id": "001",
+    "name": "Alice Johnson"
+  },
+  {
+    "_fingerprint": "3830c0094a6ddb16c8769abb586c6833304f1a36efbd7e985ed79cbb55fb5e16",
+    "email": "brian@example.com",
+    "id": "003",
+    "name": "Brian Carter"
+  }
+]

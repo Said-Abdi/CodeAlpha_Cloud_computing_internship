@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit Record" if edit_mode else "Add Record" }} | RedundancyGuard{% endblock %}
+{% block content %}
+<section class="content-panel narrow-panel reveal">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow"><i class="bi bi-input-cursor-text"></i> Validation intake</span>
+      <h1>{{ "Edit Record" if edit_mode else "Add Record" }}</h1>
+    </div>
+  </div>
+
+  <form method="post" class="record-form" novalidate>
+    {% if not edit_mode %}
+      <input type="hidden" name="form_token" value="{{ form_token }}">
+    {% endif %}
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="name">Name</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-person"></i></span>
+          <input class="form-control" id="name" name="name" value="{{ record.name or '' }}" required minlength="2" autocomplete="name">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="email">Email</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input class="form-control" id="email" name="email" type="email" value="{{ record.email or '' }}" required autocomplete="email">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="phone">Phone</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+          <input class="form-control" id="phone" name="phone" value="{{ record.phone or '' }}" required autocomplete="tel">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="address">Address</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+          <input class="form-control" id="address" name="address" value="{{ record.address or '' }}" required autocomplete="street-address">
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <a class="btn btn-outline-light" href="{{ url_for('main.records') }}"><i class="bi bi-arrow-left"></i> Cancel</a>
+      <button class="btn btn-accent" type="submit">
+        <i class="bi bi-shield-check"></i> {{ "Update Record" if edit_mode else "Validate and Save" }}
+      </button>
+    </div>
+  </form>
+</section>
+{% endblock %}

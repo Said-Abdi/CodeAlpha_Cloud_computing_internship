@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Detection Result | RedundancyGuard{% endblock %}
+{% block content %}
+{% set status = result.status %}
+<section class="result-card reveal result-{{ status }}">
+  <div class="result-icon">
+    {% if status == "redundant" %}
+      <i class="bi bi-x-octagon"></i>
+    {% elif status == "false_positive" %}
+      <i class="bi bi-exclamation-triangle"></i>
+    {% else %}
+      <i class="bi bi-check-circle"></i>
+    {% endif %}
+  </div>
+  <div>
+    <span class="eyebrow">Duplicate Detection Result</span>
+    <h1>
+      {% if status == "redundant" %}Duplicate record blocked{% elif status == "false_positive" %}Possible false positive detected{% else %}Unique record saved{% endif %}
+    </h1>
+    <p>{{ result.message }}</p>
+    <div class="similarity-meter">
+      <div class="d-flex justify-content-between">
+        <span>Similarity Score</span>
+        <strong>{{ result.similarity }}%</strong>
+      </div>
+      <div class="progress">
+        <div class="progress-bar" style="width: {{ result.similarity }}%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="row g-4 mt-1">
+  <div class="col-lg-6">
+    <div class="content-panel reveal">
+      <h2>Submitted Record</h2>
+      <dl class="detail-list">
+        {% for label, value in result.incoming.items() if not label.startswith("_") %}
+          <div><dt>{{ label|replace("_", " ")|title }}</dt><dd>{{ value }}</dd></div>
+        {% endfor %}
+      </dl>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="content-panel reveal">
+      <h2>Decision Explanation</h2>
+      {% if status == "redundant" %}
+        <p class="explain-text">The incoming record matched an existing fingerprint or crossed the duplicate similarity threshold, so it was not saved.</p>
+      {% elif status == "false_positive" %}
+        <p class="explain-text">The record is similar to existing data, but the differences are meaningful enough to require review instead of automatic insertion.</p>
+      {% else %}
+        <p class="explain-text">No duplicate pattern was found. The verified record was appended to the SQLite database.</p>
+      {% endif %}
+      {% if result.matched_record %}
+        <h3>Closest Existing Match</h3>
+        <dl class="detail-list compact">
+          {% for label, value in result.matched_record.items() if not label.startswith("_") %}
+            <div><dt>{{ label|replace("_", " ")|title }}</dt><dd>{{ value }}</dd></div>
+          {% endfor %}
+        </dl>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="page-actions">
+  <a class="btn btn-accent" href="{{ url_for('main.add_record') }}"><i class="bi bi-plus-lg"></i> Add Another</a>
+  <a class="btn btn-outline-light" href="{{ url_for('main.records') }}"><i class="bi bi-database"></i> View Records</a>
+</div>
+{% endblock %}

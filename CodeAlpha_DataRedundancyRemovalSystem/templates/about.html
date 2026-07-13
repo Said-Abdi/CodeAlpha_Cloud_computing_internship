@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}About | RedundancyGuard{% endblock %}
+{% block content %}
+<section class="content-panel narrow-panel reveal">
+  <span class="eyebrow"><i class="bi bi-mortarboard"></i> CodeAlpha internship project</span>
+  <h1>About Project</h1>
+  <p class="lead">RedundancyGuard is a Flask-based data quality application that prevents duplicate records from entering cloud-style storage.</p>
+  <div class="about-grid">
+    <div>
+      <i class="bi bi-diagram-3"></i>
+      <h2>Reusable Backend</h2>
+      <p>The application integrates the existing Python classifier and preserves the original duplicate detection algorithm.</p>
+    </div>
+    <div>
+      <i class="bi bi-hdd-network"></i>
+      <h2>SQLite Storage</h2>
+      <p>SQLite provides a lightweight production-style database for verified records and validation activity.</p>
+    </div>
+    <div>
+      <i class="bi bi-window-sidebar"></i>
+      <h2>SaaS Dashboard</h2>
+      <p>Bootstrap 5, responsive layouts, dark UI cards, and clear result states make the project portfolio-ready.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

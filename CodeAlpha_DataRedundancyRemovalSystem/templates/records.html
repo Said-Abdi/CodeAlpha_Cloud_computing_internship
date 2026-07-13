@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Records | RedundancyGuard{% endblock %}
+{% block content %}
+<section class="content-panel reveal">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow"><i class="bi bi-database"></i> Verified storage</span>
+      <h1>Records List</h1>
+    </div>
+    <a class="btn btn-accent" href="{{ url_for('main.add_record') }}"><i class="bi bi-plus-lg"></i> Add Record</a>
+  </div>
+
+  <form class="search-bar" method="get">
+    <i class="bi bi-search"></i>
+    <input name="q" value="{{ query }}" placeholder="Search by name, email, phone, or address">
+    <button class="btn btn-outline-light" type="submit">Search</button>
+  </form>
+
+  <div class="table-responsive">
+    <table class="table table-dark table-hover align-middle app-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for record in records %}
+          <tr>
+            <td>{{ record.name }}</td>
+            <td>{{ record.email }}</td>
+            <td>{{ record.phone }}</td>
+            <td>{{ record.address }}</td>
+            <td class="text-end table-actions">
+              <a class="btn btn-sm btn-outline-light" href="{{ url_for('main.record_detail', record_id=record.db_id) }}" title="View details"><i class="bi bi-eye"></i></a>
+              <a class="btn btn-sm btn-outline-info" href="{{ url_for('main.edit_record', record_id=record.db_id) }}" title="Edit record"><i class="bi bi-pencil"></i></a>
+              <form method="post" action="{{ url_for('main.delete_record', record_id=record.db_id) }}" class="d-inline" data-confirm="Delete this record?">
+                <button class="btn btn-sm btn-outline-danger" title="Delete record"><i class="bi bi-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="5">
+              <div class="empty-state">
+                <i class="bi bi-database-x"></i>
+                <p>No records found.</p>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination-row">
+    <span>{{ total }} record{{ "" if total == 1 else "s" }}</span>
+    <nav>
+      <ul class="pagination pagination-sm mb-0">
+        {% for number in range(1, total_pages + 1) %}
+          <li class="page-item {{ 'active' if number == page else '' }}">
+            <a class="page-link" href="{{ url_for('main.records', page=number, q=query) }}">{{ number }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+{% if detail %}
+<section class="content-panel reveal mt-4">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">Record profile</span>
+      <h2>{{ detail.name }}</h2>
+    </div>
+  </div>
+  <dl class="detail-list">
+    <div><dt>Record ID</dt><dd>{{ detail.id }}</dd></div>
+    <div><dt>Email</dt><dd>{{ detail.email }}</dd></div>
+    <div><dt>Phone</dt><dd>{{ detail.phone }}</dd></div>
+    <div><dt>Address</dt><dd>{{ detail.address }}</dd></div>
+    <div><dt>Created</dt><dd>{{ detail.created_at }}</dd></div>
+    <div><dt>Updated</dt><dd>{{ detail.updated_at }}</dd></div>
+  </dl>
+</section>
+{% endif %}
+{% endblock %}

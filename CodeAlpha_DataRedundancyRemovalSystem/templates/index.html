@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | RedundancyGuard{% endblock %}
+{% block content %}
+<section class="hero-panel reveal">
+  <div>
+    <span class="eyebrow"><i class="bi bi-stars"></i> Cloud data quality dashboard</span>
+    <h1>Identify duplicate, suspicious, and verified data before it reaches storage.</h1>
+    <p class="hero-copy">A Flask web application that wraps the existing Python redundancy classifier in a polished operational dashboard.</p>
+  </div>
+  <a class="btn btn-accent btn-lg" href="{{ url_for('main.add_record') }}">
+    <i class="bi bi-plus-lg"></i> Validate New Record
+  </a>
+</section>
+
+<section class="row g-4 mt-1">
+  <div class="col-md-6 col-xl-3">
+    <div class="metric-card reveal">
+      <i class="bi bi-collection"></i>
+      <span>Total Records</span>
+      <strong>{{ metrics.total_records }}</strong>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="metric-card reveal">
+      <i class="bi bi-exclamation-octagon"></i>
+      <span>Duplicate Records Detected</span>
+      <strong>{{ metrics.duplicate_records }}</strong>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="metric-card reveal">
+      <i class="bi bi-check2-circle"></i>
+      <span>Unique Records</span>
+      <strong>{{ metrics.unique_records }}</strong>
+    </div>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <div class="metric-card reveal">
+      <i class="bi bi-shield-exclamation"></i>
+      <span>False Positives</span>
+      <strong>{{ metrics.false_positives }}</strong>
+    </div>
+  </div>
+</section>
+
+<section class="content-panel reveal mt-4">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">System events</span>
+      <h2>Recent Activity</h2>
+    </div>
+    <a href="{{ url_for('main.records') }}" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-right"></i> Records</a>
+  </div>
+  <div class="activity-list">
+    {% for item in activities %}
+      <div class="activity-row">
+        <span class="status-dot status-{{ item.status }}"></span>
+        <div>
+          <strong>{{ item.record_name or "System" }}</strong>
+          <p>{{ item.message }}</p>
+        </div>
+        <span class="activity-score">{{ "%.0f"|format(item.similarity * 100) }}%</span>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <i class="bi bi-inbox"></i>
+        <p>No activity yet. Add a record to start validation.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
