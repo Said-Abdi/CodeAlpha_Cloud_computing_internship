@@ -1,0 +1,147 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hi",
+        "Hello",
+        "Hey",
+        "Good morning"
+      ],
+      "responses": [
+        "Hello! Welcome to our website. How can I help you today?"
+      ]
+    },
+
+    {
+      "tag": "about_company",
+      "patterns": [
+        "Tell me about your company",
+        "Who are you",
+        "What does your company do"
+      ],
+      "responses": [
+        "Our company provides modern technology solutions including software development, web design, and IT consulting services."
+      ]
+    },
+
+    {
+      "tag": "services",
+      "patterns": [
+        "What services do you offer",
+        "What can you do",
+        "List your services"
+      ],
+      "responses": [
+        "We offer Web Development, Mobile App Development, UI/UX Design, Database Solutions, and IT Consulting."
+      ]
+    },
+
+    {
+      "tag": "business_hours",
+      "patterns": [
+        "What are your business hours",
+        "When are you open",
+        "Working hours"
+      ],
+      "responses": [
+        "Our business hours are Monday to Friday from 8:00 AM to 5:00 PM."
+      ]
+    },
+
+    {
+      "tag": "location",
+      "patterns": [
+        "Where are you located",
+        "Where is your office",
+        "Company address"
+      ],
+      "responses": [
+        "Our office is located in Mogadishu, Somalia."
+      ]
+    },
+
+    {
+      "tag": "contact",
+      "patterns": [
+        "How can I contact you",
+        "What is your email",
+        "Phone number"
+      ],
+      "responses": [
+        "You can contact us via email at info@company.com or call +252 61 1234567."
+      ]
+    },
+
+    {
+      "tag": "pricing",
+      "patterns": [
+        "How much does it cost",
+        "Website price",
+        "Service cost"
+      ],
+      "responses": [
+        "The price depends on your project requirements. Please contact us for a customized quotation."
+      ]
+    },
+
+    {
+      "tag": "appointment",
+      "patterns": [
+        "Book an appointment",
+        "Schedule a meeting",
+        "I need a consultation"
+      ],
+      "responses": [
+        "You can book an appointment by contacting our team."
+      ]
+    },
+
+    {
+      "tag": "payment",
+      "patterns": [
+        "Payment methods",
+        "How can I pay",
+        "Do you accept cards"
+      ],
+      "responses": [
+        "We accept bank transfer, mobile money, and online payments."
+      ]
+    },
+
+    {
+      "tag": "support",
+      "patterns": [
+        "I need help",
+        "Technical support",
+        "I have a problem"
+      ],
+      "responses": [
+        "Our support team is ready to help. Please describe your issue."
+      ]
+    },
+
+    {
+      "tag": "technology",
+      "patterns": [
+        "What technologies do you use",
+        "Programming languages",
+        "Technology stack"
+      ],
+      "responses": [
+        "We use technologies such as Python, JavaScript, React, Flask, MySQL, and PostgreSQL."
+      ]
+    },
+
+    {
+      "tag": "fallback",
+      "patterns": [
+        "Unknown",
+        "Random question"
+      ],
+      "responses": [
+        "Sorry, I don't understand your question. Please ask something related to our services."
+      ]
+    }
+  ]
+}
