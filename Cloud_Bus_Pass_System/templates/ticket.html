@@ -1,0 +1,53 @@
+{% extends 'index.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-2 border-primary">
+            <div class="card-header bg-dark text-white text-center py-3">
+                <h5 class="mb-0">BOARDING PASS CARD</h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <p class="text-muted mb-1">UNIFIED TICKETING SECURE ID</p>
+                    <h4 class="font-monospace text-primary fw-bold">{{ booking.ticket_id }}</h4>
+                </div>
+                <hr>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <span class="text-muted small d-block">PASSENGER NAME</span>
+                        <strong class="fs-6">{{ booking.passenger_name }}</strong>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted small d-block">CATEGORY</span>
+                        <strong class="fs-6">{{ booking.passenger_type }}</strong>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted small d-block">ROUTE ORIGIN</span>
+                        <strong class="fs-6 text-success">{{ booking.bus.route_from }}</strong>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted small d-block">ROUTE DESTINATION</span>
+                        <strong class="fs-6 text-danger">{{ booking.bus.route_to }}</strong>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted small d-block">VEHICLE ID</span>
+                        <strong class="fs-6">{{ booking.bus.bus_number }}</strong>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted small d-block">TICKET VALUE</span>
+                        <strong class="fs-6 text-primary">${{ "%.2f"|format(booking.final_price) }}</strong>
+                    </div>
+                </div>
+                <hr>
+                <div class="bg-light p-3 text-center text-muted small rounded">
+                    This is an automated Cloud Bus Pass ticket database record transaction. Ticket value remains locked securely on SQLite Cloud Instances.
+                </div>
+                <div class="mt-4 text-center">
+                    <a href="{{ url_for('booking.dashboard') }}" class="btn btn-outline-secondary btn-sm px-4">Back to Dashboard</a>
+                    <button class="btn btn-primary btn-sm px-4" onclick="window.print()">Print Pass</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
